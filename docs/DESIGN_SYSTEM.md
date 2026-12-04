@@ -39,8 +39,14 @@ Refined from the supplied moodboard swatches and the suggested starting palette.
 - **Editorial serif:** *Instrument Serif* — large headlines, pull quotes, page titles, italic accent words. Warm, literary, Dutch-editorial character.
 - **Humanist sans:** *DM Sans* — navigation, body, labels, buttons, data. Highly legible at small sizes and for less digital-confident readers.
 - Two families only. Weights: DM Sans 400/500/600/700; Instrument Serif 400 + italic.
-- Fluid type: hero `clamp(3rem, 6.5vw, 6.5rem)`; section headings `clamp(2rem, 3.6vw, 3.5rem)`; body `1rem–1.125rem` with line-height 1.7.
-- Generous measure: body text max ~65ch.
+- Refined fluid scale (after art-direction audit):
+  - Hero `clamp(3rem, 5.2vw, 4.75rem)` — 48px mobile → 75–76px desktop.
+  - Page titles `clamp(2.5rem, 4.2vw, 3.75rem)`.
+  - Section headings `clamp(2.125rem, 3vw, 2.75rem)` — 34–44px.
+  - Lead `clamp(1.0625rem, 1.2vw, 1.125rem)`; body 16px; secondary text 14–15px.
+  - Navigation 14px (15px on very large screens); buttons 14px; eyebrow/labels 12px.
+- Generous measure: body text max 68ch; hero headline max 40rem.
+- No text below 12px; touch targets ≥ 44px.
 
 ---
 

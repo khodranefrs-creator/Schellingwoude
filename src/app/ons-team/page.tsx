@@ -37,21 +37,27 @@ export default function OnsTeam() {
                   alt={`Portret van ${person.name}, ${person.role.toLowerCase()}`}
                   width={800}
                   height={1000}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover [filter:saturate(0.55)]"
                   loading="eager"
                   sizes="(max-width: 1024px) 90vw, 30vw"
                 />
               </div>
               <div className="mt-6 border-t border-sage pt-5">
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-olive">
+                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-olive">
                   {person.role}
                 </p>
-                <h2 className="mt-2 font-serif text-3xl text-forest-deep">{person.name}</h2>
+                <h2 className="mt-2 font-serif text-[1.75rem] leading-tight text-forest-deep">
+                  {person.name}
+                </h2>
                 {person.focus && (
-                  <p className="mt-2 text-sm text-muted">Aandachtsgebied: {person.focus}</p>
+                  <p className="mt-2 text-[0.9375rem] text-muted">
+                    Aandachtsgebied: {person.focus}
+                  </p>
                 )}
-                {person.bio && <p className="mt-4 text-sm leading-relaxed text-muted">{person.bio}</p>}
-                <p className="mt-5 flex items-start gap-2 text-xs text-forest">
+                {person.bio && (
+                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">{person.bio}</p>
+                )}
+                <p className="mt-5 flex items-start gap-2 text-[0.8125rem] leading-relaxed text-forest">
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-terracotta" aria-hidden="true" />
                   {person.availability}
                 </p>

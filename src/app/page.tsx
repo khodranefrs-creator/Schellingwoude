@@ -8,7 +8,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  Plane,
 } from "lucide-react";
 import EmergencyNotice from "@/components/EmergencyNotice";
 import LocationMap from "@/components/LocationMap";
@@ -19,22 +18,21 @@ import { currentNews, services, team } from "@/lib/content";
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-ivory">
-      <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 rounded-full bg-sage/20 blur-3xl" aria-hidden="true" />
-      <div className="page-shell relative grid gap-12 pb-16 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:pb-28 lg:pt-16">
+      <div className="page-shell relative grid gap-12 pb-16 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-14">
         <div>
-          <p className="eyebrow flex items-center gap-3">
-            <span className="h-px w-8 bg-terracotta" aria-hidden="true" />
-            Huisartsenpraktijk · Schellingwoude
+          <p className="eyebrow flex items-center gap-3 text-[0.6875rem] tracking-[0.12em] sm:text-[0.75rem] sm:tracking-[0.16em]">
+            <span className="h-px w-8 shrink-0 bg-terracotta" aria-hidden="true" />
+            Huisartsenpraktijk Schellingwoude
           </p>
-          <h1 className="display display-xl mt-7 text-balance">
+          <h1 className="display display-xl mt-6 max-w-[40rem] !leading-[1.06] text-balance">
             Persoonlijke zorg, midden in het <span className="italic-accent">groen.</span>
           </h1>
-          <p className="lead mt-8 max-w-xl">
+          <p className="lead mt-7 max-w-[34rem]">
             Wij zijn de huisartsenpraktijk aan de Schellingwouderdijk — op de rand van Amsterdam en
             Waterland. Kleinschalig, persoonlijk en dichtbij. Met aandacht voor u, en voor wat hier
             speelt.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link href="/contact-route" className="btn btn-primary">
               Neem contact op <ArrowRight size={17} aria-hidden="true" />
             </Link>
@@ -42,7 +40,7 @@ function Hero() {
               Bekijk ons zorgaanbod
             </Link>
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-sage pt-6 text-sm text-muted">
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-sage pt-6 text-sm text-muted">
             <span className="flex items-center gap-2">
               <Clock3 size={16} className="text-olive" aria-hidden="true" />
               Ma–vr 08:00–17:00 uur
@@ -66,11 +64,16 @@ function Hero() {
               sizes="(max-width: 1024px) 90vw, 40vw"
             />
           </div>
-          <div className="absolute -bottom-6 left-3 right-3 rounded-sm border border-sage/70 bg-ivory/95 p-4 shadow-[0_18px_40px_-24px_rgba(43,58,48,0.5)] backdrop-blur md:-left-8 md:right-auto md:max-w-sm md:p-5">
-            <p className="font-serif text-lg text-forest-deep">Maartje Goedhart & Ernst van der Pasch</p>
-            <p className="mt-1 text-xs text-muted">Huisartsen · sinds 1 januari 2026</p>
+          <div className="absolute -bottom-6 left-3 right-3 rounded-sm border border-sage/70 bg-ivory/95 p-4 shadow-[0_18px_40px_-24px_rgba(43,58,48,0.5)] backdrop-blur md:-left-8 md:right-auto md:max-w-xs md:p-5">
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-olive">
+              Uw huisartsen
+            </p>
+            <p className="mt-2 font-serif text-[1.125rem] leading-snug text-forest-deep">
+              Maartje Goedhart &amp; Ernst van der Pasch
+            </p>
+            <p className="mt-1.5 text-[0.8125rem] text-muted">Sinds 1 januari 2026</p>
           </div>
-          <div className="absolute -right-2 -top-4 hidden h-24 w-24 rotate-6 flex-col items-center justify-center rounded-full border border-olive bg-ivory text-center text-[0.55rem] font-semibold uppercase leading-relaxed tracking-[0.16em] text-forest shadow-sm sm:flex">
+          <div className="absolute -right-2 -top-4 hidden h-20 w-20 rotate-6 flex-col items-center justify-center rounded-full border border-olive bg-ivory text-center text-[0.5rem] font-semibold uppercase leading-relaxed tracking-[0.14em] text-forest shadow-sm sm:flex">
             <span>Schelling-</span>
             <span>woude</span>
           </div>
@@ -97,7 +100,7 @@ function PlaceBand() {
           <p className="mt-2 font-serif text-xl leading-snug text-forest-deep md:text-2xl">
             Tussen het IJ en de Waterlandse dorpen — midden in het dorp Schellingwoude.
           </p>
-          <p className="mt-2 text-[0.68rem] text-muted">Foto: Huisartsenpraktijk Schellingwoude</p>
+          <p className="mt-2 text-[0.8125rem] text-muted">Foto: Huisartsenpraktijk Schellingwoude</p>
         </div>
       </div>
     </section>
@@ -172,16 +175,16 @@ function ServicesSection() {
             <Link
               key={service.number}
               href={service.href}
-              className="group grid gap-2 border-t border-olive/40 py-5 md:grid-cols-[3rem_1fr_1.1fr_2rem] md:items-baseline md:gap-6 md:py-6"
+              className="group -mx-3 grid gap-2 rounded-sm border-t border-olive/40 px-3 py-6 transition-colors hover:bg-white/45 md:grid-cols-[3rem_1fr_1.1fr_2rem] md:items-baseline md:gap-6 md:py-7"
             >
               <span className="font-serif text-sm text-terracotta-deep">{service.number}</span>
-              <h3 className="font-serif text-2xl text-forest-deep transition-colors group-hover:text-terracotta md:text-[1.7rem]">
+              <h3 className="font-serif text-[1.6rem] leading-tight text-forest-deep transition-colors group-hover:text-terracotta-deep md:text-[1.75rem]">
                 {service.title}
               </h3>
-              <p className="text-sm leading-relaxed text-muted">{service.summary}</p>
+              <p className="text-[0.9375rem] leading-relaxed text-muted">{service.summary}</p>
               <ArrowUpRight
                 size={18}
-                className="hidden justify-self-end self-center text-olive transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-terracotta md:block"
+                className="justify-self-end self-center text-olive transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-terracotta-deep"
                 aria-hidden="true"
               />
             </Link>
@@ -249,17 +252,21 @@ function TeamSection() {
                   alt={`Portret van ${person.name}`}
                   width={800}
                   height={1000}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover [filter:saturate(0.55)]"
                   loading="eager"
                   sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
                 />
               </div>
               <div className="mt-5">
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-olive">
+                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-olive">
                   {person.role}
                 </p>
-                <h3 className="mt-2 font-serif text-2xl text-forest-deep">{person.name}</h3>
-                <p className="mt-2 text-sm text-muted">{person.availability}</p>
+                <h3 className="mt-2 font-serif text-[1.5rem] leading-tight text-forest-deep">
+                  {person.name}
+                </h3>
+                <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
+                  {person.availability}
+                </p>
               </div>
             </Reveal>
           ))}
@@ -298,10 +305,10 @@ function PracticalSection() {
             {facts.map((fact) => (
               <div
                 key={fact.label}
-                className="grid gap-1 border-t border-olive/40 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4"
+                className="grid gap-1 border-t border-olive/40 py-[1.1rem] sm:grid-cols-[10.5rem_1fr] sm:gap-5"
               >
-                <dt className="text-sm font-semibold text-forest">{fact.label}</dt>
-                <dd className="text-sm text-muted">{fact.value}</dd>
+                <dt className="text-[0.9375rem] font-semibold text-forest">{fact.label}</dt>
+                <dd className="text-[0.9375rem] leading-relaxed text-muted">{fact.value}</dd>
               </div>
             ))}
           </dl>
@@ -348,7 +355,7 @@ function RegistrationPanel() {
               </Link>
             </div>
             <div className="rounded-sm border border-sage/80 bg-ivory/70 p-6 md:p-8">
-              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-olive">
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-olive">
                 Postcodes
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
@@ -399,8 +406,13 @@ function NewsSection() {
                       sizes="(max-width: 768px) 90vw, 45vw"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center bg-forest/5">
-                      <Plane size={48} strokeWidth={1} className="text-olive" aria-hidden="true" />
+                    <div className="flex h-full flex-col justify-between bg-sage-light/70 p-6">
+                      <span className="font-serif text-3xl italic leading-tight text-forest">
+                        Care rooted in place.
+                      </span>
+                      <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-olive">
+                        Uit de praktijk
+                      </span>
                     </div>
                   )}
                 </div>

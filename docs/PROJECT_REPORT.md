@@ -86,7 +86,25 @@ See `docs/CLIENT_RESEARCH.md` §13 for the full confirmation list.
 
 ---
 
-## 7. How to present
+## 7. Final art-direction refinement pass
+
+A second senior-level audit was performed against the running site at 360, 390, 430, 768, 1024, 1280, 1440 and 1920 px, with section-level screenshots and code inspection. Changes made (identity preserved):
+
+- **Typography:** hero reduced from ~104px to 75–76px (2 elegant lines), section headings to 34–44px, lead to 18px, labels lifted from 10–11px to 12px, body measure capped at 68ch.
+- **Navigation:** full links now appear only at ≥1280px; at 1024–1279px a designed menu drawer replaces the wrapping desktop links. Wordmark proportions, single-line nav, calmer gaps, active/hover underlines, scroll shadow, and a two-column tablet drawer with direct contact/emergency access were added. Escape and body-scroll lock verified.
+- **Hero:** decorative blur removed, caption card re-labelled “Uw huisartsen”, stamp resized, spacing and text width refined.
+- **Emergency:** explicit “Spoed overdag · keuze 1” and “Buiten kantooruren” labels, larger clickable numbers, clearer helper text; 112 remains distinct.
+- **Services:** taller editorial rows, larger descriptions, soft hover surface and arrow indicator on all breakpoints.
+- **Team:** portraits harmonised with a light desaturation filter; role labels and availability text enlarged.
+- **Practical information:** row spacing and label/value sizes improved for scanning.
+- **News:** the empty travel placeholder was replaced with an authentic Schellingwoude harbour photograph; the fallback tile is now an intentional editorial design.
+- **Location:** schematic map retained; a verified Google Maps destination link was added alongside OpenStreetMap.
+- **Footer:** legal and informational text enlarged for readability.
+- **Rhythm:** desktop section padding moderated from 112px to 104px; page heroes top-aligned with their imagery.
+
+Validation after refinements: typecheck and production build clean; no horizontal overflow at any of the eight widths; no broken images or console errors; all internal links 200/404 as expected; menu, Escape, scroll lock and accordion verified; Lighthouse 1.00 for Accessibility, Best Practices and SEO on all 11 audited pages. DEMO_MODE and all privacy/safety constraints unchanged.
+
+## 8. How to present
 
 ```bash
 npm install

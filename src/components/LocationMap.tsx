@@ -60,14 +60,24 @@ export default function LocationMap() {
       <span className="absolute left-4 top-4 rounded-full bg-ivory/90 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-forest">
         Schematische ligging
       </span>
-      <a
-        href={EXTERNAL.maps}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute bottom-3 right-3 rounded-full bg-ivory/95 px-3.5 py-2 text-xs font-semibold text-forest shadow-md hover:bg-white"
-      >
-        Open in OpenStreetMap ↗<span className="sr-only"> (externe kaartdienst)</span>
-      </a>
+      <div className="absolute bottom-3 right-3 flex max-w-[calc(100%-1.5rem)] flex-wrap justify-end gap-2">
+        <a
+          href={EXTERNAL.maps}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-full bg-ivory/95 px-3.5 py-2 text-[0.75rem] font-semibold text-forest shadow-md transition-colors hover:bg-white"
+        >
+          OpenStreetMap ↗<span className="sr-only"> (externe kaartdienst)</span>
+        </a>
+        <a
+          href={EXTERNAL.googleMaps}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-full bg-forest px-3.5 py-2 text-[0.75rem] font-semibold text-ivory shadow-md transition-colors hover:bg-forest-deep"
+        >
+          Google Maps ↗<span className="sr-only"> (externe kaartdienst)</span>
+        </a>
+      </div>
     </div>
   );
 }

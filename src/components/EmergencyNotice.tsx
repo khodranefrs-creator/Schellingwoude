@@ -39,35 +39,39 @@ export default function EmergencyNotice({ full = false }: { full?: boolean }) {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-sm border border-sage/30 bg-forest-deep/40 p-5">
-              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-sage">
-                Praktijk · keuze 1
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-sage-light">
+                Spoed overdag · keuze 1
               </p>
               <a
                 href={CONTACT.phoneHref}
-                className="mt-3 block font-serif text-3xl text-ivory hover:text-terracotta-soft"
+                className="mt-3 block font-serif text-[2rem] leading-tight text-ivory underline-offset-4 transition-colors hover:text-terracotta-soft hover:underline"
               >
                 {CONTACT.phone}
               </a>
-              <p className="mt-2 text-xs text-sage-light/90">Ma–vr 08:00–17:00 uur</p>
+              <p className="mt-2 text-[0.8125rem] text-sage-light/90">
+                Ma–vr 08:00–17:00 uur · bel de praktijk
+              </p>
             </div>
             <div className="rounded-sm border border-sage/30 bg-forest-deep/40 p-5">
-              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-sage">
-                Huisartsenpost
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-sage-light">
+                Buiten kantooruren
               </p>
               <a
                 href={CONTACT.hapHref}
-                className="mt-3 block font-serif text-3xl text-ivory hover:text-terracotta-soft"
+                className="mt-3 block font-serif text-[2rem] leading-tight text-ivory underline-offset-4 transition-colors hover:text-terracotta-soft hover:underline"
               >
                 {CONTACT.hap}
               </a>
-              <p className="mt-2 text-xs text-sage-light/90">Avond, nacht, weekend, feestdag</p>
+              <p className="mt-2 text-[0.8125rem] text-sage-light/90">
+                Avond, nacht, weekend, feestdag · huisartsenpost
+              </p>
             </div>
             <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 rounded-sm border border-terracotta/50 bg-terracotta/10 p-5">
               <div>
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] !text-sand">
+                <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] !text-sand">
                   Levensgevaar
                 </p>
-                <p className="mt-1.5 text-sm text-sage-light/90">
+                <p className="mt-1.5 text-[0.9375rem] text-sage-light/90">
                   Bij een levensbedreigende situatie belt u altijd direct 112.
                 </p>
               </div>

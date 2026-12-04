@@ -208,6 +208,7 @@ export const news: NewsArticle[] = [
     category: "Actueel",
     excerpt:
       "Voor veel bestemmingen zijn vaccinaties en soms malariatabletten belangrijk. Bij onze praktijk kunt u terecht voor persoonlijk reisadvies en reisvaccinaties.",
+    image: "/images/haven-schellingwoude.jpg",
     body: [
       "Ga je binnenkort op reis? Voor veel bestemmingen zijn vaccinaties en soms malariatabletten belangrijk. Bij onze praktijk kun je terecht voor persoonlijk reisadvies en reisvaccinaties, afgestemd op jouw bestemming en reisplannen.",
       "Maak eenvoudig een afspraak via Travel Doctor. De vaccinaties worden in onze eigen praktijk gegeven door Maartje Goedhart en doktersassistente Judith Chikata. Het reisadvies komt van een LCR-gekwalificeerde arts.",

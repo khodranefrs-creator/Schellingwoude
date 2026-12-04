@@ -45,8 +45,13 @@ export default function Nieuws() {
                         sizes="(max-width: 768px) 90vw, 45vw"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center bg-sage-light">
-                        <span className="font-serif text-5xl italic text-olive">Reis</span>
+                      <div className="flex h-full flex-col justify-between bg-sage-light/70 p-6">
+                        <span className="font-serif text-3xl italic leading-tight text-forest">
+                          Care rooted in place.
+                        </span>
+                        <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-olive">
+                          Uit de praktijk
+                        </span>
                       </div>
                     )}
                   </div>

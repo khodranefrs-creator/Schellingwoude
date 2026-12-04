@@ -113,7 +113,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-4 border-t border-sage/25 pt-6 text-xs text-sage-light/70 md:grid-cols-3 md:items-center">
+        <div className="mt-14 grid gap-4 border-t border-sage/25 pt-7 text-[0.8125rem] leading-relaxed text-sage-light/90 md:grid-cols-3 md:items-center">
           <p>Openingstijden: maandag t/m vrijdag, 08:00–17:00 uur</p>
           <p className="md:text-center">
             Buiten kantooruren: huisartsenpost{" "}
@@ -125,7 +125,7 @@ export default function Footer() {
         </div>
 
         {DEMO_MODE && (
-          <p className="mt-4 text-[0.7rem] text-sage-light/90">
+          <p className="mt-4 text-[0.75rem] text-sage-light/90">
             Conceptontwerp — niet de officiële website. Consulteer voor actuele informatie altijd de
             officiële website van de praktijk.
           </p>

@@ -46,4 +46,6 @@ export const EXTERNAL = {
   thuisarts: "https://www.thuisarts.nl/",
   rivm: "https://www.rivm.nl/",
   maps: "https://www.openstreetmap.org/?mlat=52.3856&mlon=4.9651#map=17/52.3856/4.9651",
+  googleMaps:
+    "https://www.google.com/maps/search/?api=1&query=Schellingwouderdijk%20240%2C%201023%20NL%20Amsterdam",
 } as const;

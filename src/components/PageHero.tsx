@@ -30,12 +30,12 @@ export default function PageHero({
           <span aria-current="page">{eyebrow}</span>
         </nav>
 
-        <div className={`mt-9 grid gap-10 ${image ? "lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16" : ""}`}>
-          <div>
+        <div className={`mt-9 grid gap-10 ${image ? "lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-16" : ""}`}>
+          <div className={image ? "lg:pt-6" : ""}>
             <p className="eyebrow">{eyebrow}</p>
-            <h1 className="display display-lg mt-5 text-balance">{title}</h1>
-            {intro && <div className="lead mt-7 max-w-2xl">{intro}</div>}
-            {children && <div className="mt-8">{children}</div>}
+            <h1 className="display display-lg mt-5 max-w-[32rem] text-balance">{title}</h1>
+            {intro && <div className="lead mt-6 max-w-2xl">{intro}</div>}
+            {children && <div className="mt-7">{children}</div>}
           </div>
 
           {image && (
