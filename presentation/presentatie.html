@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<title>Dokters op de Dijk — Website redesign concept</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  @font-face { font-family:'DM Sans'; src:url('assets/fonts/dm-sans.woff2') format('woff2'); font-weight:400 700; font-display:block; }
+  @font-face { font-family:'Instrument Serif'; src:url('assets/fonts/instrument-serif.woff2') format('woff2'); font-weight:400; font-display:block; }
+  @font-face { font-family:'Instrument Serif'; src:url('assets/fonts/instrument-serif-italic.woff2') format('woff2'); font-weight:400; font-style:italic; font-display:block; }
+
+  :root{
+    --forest:#3E5443; --deep:#2B3A30; --olive:#5E644B; --sage:#B8BEA8;
+    --sage-light:#DDE1D2; --terra:#9E5F45; --terra-deep:#8A5038;
+    --sand:#E9DDCA; --ivory:#F7F5EF; --ink:#2E332D; --muted:#555C52;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:#fff; }
+  body{ font-family:'DM Sans',Arial,sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .page{ position:relative; width:297mm; height:210mm; overflow:hidden; background:var(--ivory); page-break-after:always; break-after:page; }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+  .pad{ height:100%; padding:15mm 18mm 13mm; display:flex; flex-direction:column; }
+  .pad-tight{ height:100%; padding:12mm 16mm 11mm; display:flex; flex-direction:column; }
+
+  .eyebrow{ font-size:10.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--olive); margin:0; }
+  .serif{ font-family:'Instrument Serif',Georgia,serif; font-weight:400; }
+  .italic{ font-style:italic; color:var(--terra); }
+  h1,h2,h3,h4{ margin:0; font-weight:400; }
+  .h1{ font-family:'Instrument Serif',Georgia,serif; font-size:68px; line-height:1.02; letter-spacing:-.02em; color:var(--deep); }
+  .h2{ font-family:'Instrument Serif',Georgia,serif; font-size:45px; line-height:1.06; letter-spacing:-.015em; color:var(--deep); }
+  .h3{ font-family:'Instrument Serif',Georgia,serif; font-size:25px; line-height:1.15; color:var(--deep); }
+  .lead{ font-size:16px; line-height:1.6; color:var(--muted); }
+  p{ font-size:13.5px; line-height:1.62; color:var(--muted); margin:0 0 10px; }
+  .small{ font-size:11.5px; line-height:1.55; }
+  .tiny{ font-size:10px; line-height:1.5; }
+  strong{ color:var(--forest); font-weight:700; }
+  .mt-s{ margin-top:8px; } .mt-m{ margin-top:16px; } .mt-l{ margin-top:26px; } .mt-xl{ margin-top:38px; }
+  .maxw{ max-width:560px; } .maxw-s{ max-width:440px; }
+  .rule{ height:1px; background:var(--sage); border:0; margin:18px 0; }
+  .rule-terra{ height:2px; width:46px; background:var(--terra); border:0; margin:14px 0; }
+
+  .footer{ position:absolute; left:18mm; right:18mm; bottom:8mm; display:flex; justify-content:space-between; align-items:center; font-size:9px; letter-spacing:.13em; text-transform:uppercase; color:var(--olive); }
+  .footer.dark{ color:var(--sage); }
+  .page-num{ font-variant-numeric:tabular-nums; }
+
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14mm; }
+  .grid-58{ display:grid; grid-template-columns:1.35fr 1fr; gap:13mm; }
+  .grid-64{ display:grid; grid-template-columns:1.75fr 1fr; gap:12mm; }
+  .grid-46{ display:grid; grid-template-columns:1fr 1.5fr; gap:12mm; }
+  .row{ display:flex; gap:10px; align-items:flex-start; }
+  .dot{ width:7px; height:7px; border-radius:50%; background:var(--terra); margin-top:7px; flex:none; }
+
+  .shot{ border:1px solid rgba(94,100,75,.28); background:#fff; box-shadow:0 18px 36px -30px rgba(43,58,48,.65); overflow:hidden; }
+  .shot img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
+  .shot.contain img{ object-fit:contain; object-position:top center; background:var(--ivory); }
+  .caption{ font-size:10px; color:var(--olive); letter-spacing:.06em; margin-top:7px; }
+
+  .tag{ display:inline-flex; align-items:center; border:1px solid var(--sage); border-radius:999px; padding:5px 11px; font-size:10.5px; font-weight:600; color:var(--forest); letter-spacing:.04em; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 17px; border-radius:999px; font-size:11.5px; font-weight:700; letter-spacing:.03em; }
+  .btn-terra{ background:var(--terra); color:#fff; }
+  .btn-forest{ background:var(--forest); color:#fff; }
+  .btn-outline{ border:1px solid var(--sage); color:var(--forest); }
+
+  .swatch-row{ display:flex; gap:9px; }
+  .swatch{ flex:1; }
+  .swatch .chip{ height:56px; border-radius:3px; border:1px solid rgba(43,58,48,.08); }
+  .swatch .lbl{ font-size:9.5px; color:var(--olive); margin-top:6px; line-height:1.35; }
+  .swatch .lbl b{ display:block; color:var(--forest); font-size:10px; }
+
+  .benefit{ border-top:1px solid var(--sage); padding-top:11px; }
+  .benefit .num{ font-family:'Instrument Serif',Georgia,serif; font-size:18px; color:var(--terra); }
+  .benefit h4{ font-size:13.5px; font-weight:700; color:var(--forest); margin:2px 0 4px; }
+  .benefit p{ font-size:11px; margin:0; }
+
+  .sitemap-node{ border:1px solid var(--sage); border-radius:3px; background:#fff; padding:10px 13px; font-size:11.5px; color:var(--forest); }
+  .sitemap-node.root{ background:var(--forest); color:#fff; border-color:var(--forest); font-family:'Instrument Serif',Georgia,serif; font-size:20px; text-align:center; padding:14px; }
+  .sitemap-col{ display:flex; flex-direction:column; gap:7px; }
+  .sitemap-head{ font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--olive); font-weight:700; margin-bottom:2px; }
+
+  /* Cover */
+  .cover-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 38%; }
+  .cover-veil{ position:absolute; inset:0; background:linear-gradient(90deg, rgba(247,245,239,1) 0%, rgba(247,245,239,1) 48%, rgba(247,245,239,.75) 55%, rgba(247,245,239,.08) 72%, rgba(43,58,48,.06) 100%); }
+  .cover-panel{ position:absolute; left:18mm; top:22mm; width:112mm; }
+  .cover-mark{ width:46px; height:46px; border-radius:50%; border:1px solid var(--olive); display:flex; align-items:center; justify-content:center; font-family:'Instrument Serif',Georgia,serif; font-size:25px; color:var(--forest); }
+  .cover-title{ font-family:'Instrument Serif',Georgia,serif; font-size:52px; line-height:1.04; color:var(--deep); margin-top:24px; letter-spacing:-.02em; }
+  .cover-tag{ font-family:'Instrument Serif',Georgia,serif; font-size:24px; font-style:italic; color:var(--terra-deep); line-height:1.25; margin-top:14px; }
+  .cover-meta{ font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--olive); margin-top:26px; line-height:1.9; }
+
+  .dark-page{ background:var(--forest); color:var(--ivory); }
+  .dark-page h2,.dark-page .h2{ color:var(--ivory); }
+  .dark-page p,.dark-page .lead{ color:var(--sage-light); }
+  .dark-page .eyebrow{ color:var(--sage); }
+
+  .statement{ font-family:'Instrument Serif',Georgia,serif; font-size:48px; line-height:1.1; color:var(--deep); }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 — COVER -->
+<section class="page">
+  <img class="cover-bg" src="assets/optimized/screenshots/desktop/home-hero.jpg" alt="Screenshot van de nieuwe homepage" />
+  <div class="cover-veil"></div>
+  <div class="cover-panel">
+    <div class="cover-mark">D</div>
+    <div class="cover-title">DOKTERS<br/>OP DE DIJK</div>
+    <hr class="rule-terra" />
+    <div class="cover-tag">Een nieuwe digitale uitstraling voor persoonlijke huisartsenzorg.</div>
+    <div class="cover-meta">Website redesign concept<br/>Schellingwoude — Amsterdam-Noord<br/>December 2026</div>
+  </div>
+  <div class="footer"><span>Onafhankelijk conceptontwerp</span><span class="page-num">01 / 16</span></div>
+</section>
+
+<!-- PAGE 2 — DE UITGANGSPOSITIE -->
+<section class="page">
+  <div class="pad">
+    <p class="eyebrow">De uitgangspositie</p>
+    <div class="grid-58 mt-m">
+      <div>
+        <h2 class="h2">Een praktijk van <span class="italic">hier.</span></h2>
+        <p class="lead mt-m">Dokters op de Dijk is een kleine, onafhankelijke huisartsenpraktijk aan de Schellingwouderdijk. Tussen de drukte van Amsterdam-Noord en de rust van Waterland.</p>
+        <p>Dit concept is gebouwd rond de identiteit van de praktijk: persoonlijk, toegankelijk en verbonden met de mensen en het landschap eromheen. Niet als decor, maar als onderdeel van de zorgervaring.</p>
+        <div class="mt-m">
+          <div class="row"><span class="dot"></span><p class="small" style="margin:0"><strong>Persoonlijke aandacht</strong> — ruimte voor een echt gesprek.</p></div>
+          <div class="row"><span class="dot"></span><p class="small" style="margin:0"><strong>Toegankelijke zorg</strong> — informatie die direct duidelijk is.</p></div>
+          <div class="row"><span class="dot"></span><p class="small" style="margin:0"><strong>Vertrouwen</strong> — vaste gezichten en vertrouwde procedures.</p></div>
+          <div class="row"><span class="dot"></span><p class="small" style="margin:0"><strong>Locale verbinding</strong> — een herkenbare Schellingwoudse identiteit.</p></div>
+        </div>
+        <div class="serif italic mt-l" style="font-size:23px; color:var(--terra-deep); line-height:1.25">
+          “Wij bieden goede zorg en uitstekende service.”
+        </div>
+        <p class="tiny mt-s">— Uitgangspunt van de praktijk, zoals gepubliceerd op de bestaande website.</p>
+      </div>
+      <div>
+        <div class="shot" style="height:66mm"><img src="assets/optimized/images/schellingwouderdijk.jpg" alt="Panorama van de Schellingwouderdijk met dijkhuisjes" /></div>
+        <p class="caption">De dijk — directe kennismaking met de plek.</p>
+        <div class="shot mt-s" style="height:55mm"><img src="assets/optimized/images/dike-practice-entrance.jpg" alt="De groene ingang van de praktijk" /></div>
+        <p class="caption">De praktijk aan de Schellingwouderdijk.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Dokters op de Dijk · Concept</span><span class="page-num">02 / 16</span></div>
+</section>
+
+<!-- PAGE 3 — HET CREATIEVE CONCEPT -->
+<section class="page">
+  <div class="pad">
+    <p class="eyebrow">Het creatieve concept</p>
+    <h2 class="h2 mt-s">Care rooted in <span class="italic">place.</span></h2>
+    <p class="lead mt-s maxw">Zorg geworteld in de plek. Het water, de dijk, het groen en de traditionele huizen bepalen de rust, de beeldtaal en het ritme van de website. De zorg blijft daarbij altijd het middelpunt: duidelijk, bereikbaar en menselijk.</p>
+    <div class="grid2 mt-m" style="gap:10mm">
+      <div class="shot" style="height:52mm"><img src="assets/optimized/images/schellingwouderdijk.jpg" alt="Dijkhuizen en water bij Schellingwoude" /></div>
+      <div class="shot" style="height:52mm"><img src="assets/optimized/images/oranjesluizen.jpg" alt="De Oranjesluizen bij Schellingwoude" /></div>
+    </div>
+    <div class="grid2" style="gap:10mm">
+      <p class="tiny">De dijk — de grens tussen dorp en water, en de plek waar de praktijk ligt.</p>
+      <p class="tiny">De Oranjesluizen — een herkenningspunt tussen Amsterdam en Waterland.</p>
+    </div>
+    <div class="grid2 mt-s" style="gap:10mm">
+      <div class="shot" style="height:44mm"><img src="assets/optimized/images/durgerdam-harbour.jpg" alt="Dijk en haven van Durgerdam" /></div>
+      <div class="shot" style="height:44mm"><img src="assets/optimized/screenshots/desktop/home-hero.jpg" alt="De huisartsen op de brug bij het water" /></div>
+    </div>
+    <p class="tiny mt-s">Groen, water en menselijke verbinding — geen stockfotografie, maar de plek zelf.</p>
+  </div>
+  <div class="footer"><span>Care rooted in place</span><span class="page-num">03 / 16</span></div>
+</section>
+
+<!-- PAGE 4 — DE VISUELE IDENTITEIT -->
+<section class="page">
+  <div class="pad">
+    <p class="eyebrow">De visuele identiteit</p>
+    <h2 class="h2 mt-s">Warm, natuurlijk, <span class="italic">professioneel.</span></h2>
+    <p class="lead mt-s maxw">De kleuren komen voort uit de aangeleverde interieurmoodboard: terracotta, olijfgroen, salie, zand en warm ivoor. Instrument Serif geeft de verhalen een editoriale stem; DM Sans houdt alle functionele informatie helder en leesbaar.</p>
+    <div class="swatch-row mt-m">
+      <div class="swatch"><div class="chip" style="background:#3E5443"></div><div class="lbl"><b>Bosgroen</b>#3E5443</div></div>
+      <div class="swatch"><div class="chip" style="background:#5E644B"></div><div class="lbl"><b>Olijf</b>#5E644B</div></div>
+      <div class="swatch"><div class="chip" style="background:#B8BEA8"></div><div class="lbl"><b>Salie</b>#B8BEA8</div></div>
+      <div class="swatch"><div class="chip" style="background:#9E5F45"></div><div class="lbl"><b>Terracotta</b>#9E5F45</div></div>
+      <div class="swatch"><div class="chip" style="background:#E9DDCA"></div><div class="lbl"><b>Zand</b>#E9DDCA</div></div>
+      <div class="swatch"><div class="chip" style="background:#F7F5EF"></div><div class="lbl"><b>Ivoor</b>#F7F5EF</div></div>
+    </div>
+    <hr class="rule" />
+    <div class="grid2">
+      <div>
+        <p class="eyebrow">Typografie</p>
+        <div class="serif" style="font-size:42px; line-height:1.05; color:#2B3A30; margin-top:10px">Persoonlijke zorg, midden in het <span class="italic">groen.</span></div>
+        <p class="small mt-s">Instrument Serif — voor koppen en verhalende momenten.</p>
+        <p class="small" style="margin-top:14px">DM Sans — voor navigatie, tekst en alle praktische informatie. Rustig,	functioneel en goed leesbaar op elk scherm.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Interface</p>
+        <div class="row mt-s" style="align-items:center; gap:8px">
+          <span class="btn btn-terra">Neem contact op</span>
+          <span class="btn btn-outline">Bekijk ons zorgaanbod</span>
+        </div>
+        <div class="row mt-s" style="align-items:center; gap:8px">
+          <span class="tag">1023</span><span class="tag">1024</span><span class="tag">1026</span><span class="tag">1027</span>
+        </div>
+        <p class="small mt-s">Afgeronde beeldvormen, fijne lijnen en ruime witte vlakken zorgen voor een kalme, eigenzinnige presentatie — zonder standaard kaarten of medische blauwtinten.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Kleuren en typografie uit de website</span><span class="page-num">04 / 16</span></div>
+</section>
+
+<!-- PAGE 5 — DE NIEUWE HOMEPAGE -->
+<section class="page" style="background:var(--sand)">
+  <div class="pad">
+    <p class="eyebrow">De nieuwe homepage</p>
+    <div class="grid-64 mt-s">
+      <div>
+        <div class="shot contain" style="height:100mm"><img src="assets/optimized/screenshots/desktop/home-viewport.jpg" alt="Eerste scherm van de homepage met navigatie en hero" /></div>
+        <p class="caption">Eerste indruk — 1440 px desktopweergave.</p>
+      </div>
+      <div>
+        <h2 class="h2">Direct duidelijk <span class="italic">wie,</span> waar en hoe.</h2>
+        <p class="lead mt-s">De homepage opent met de huisartsen zelf, op de brug bij het water. Daarmee is de toon meteen gesteld: persoonlijk, lokaal en vertrouwd.</p>
+        <p>De kop “Persoonlijke zorg, midden in het groen.” is rustig en dominant tegelijk. Een korte introductie, twee duidelijke vervolgacties en de openingstijden staan direct onder handbereik.</p>
+        <p>De navigatie is kalm en overzichtelijk. Spoedinformatie is zichtbaar zonder alarmerend te zijn, zodat patiënten ook in een druk moment de juiste route vinden.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Homepage · eerste scherm</span><span class="page-num">05 / 16</span></div>
+</section>
+
+<!-- PAGE 6 — VERBONDEN MET DE OMGEVING -->
+<section class="page">
+  <div class="pad">
+    <p class="eyebrow">Een website verbonden met de omgeving</p>
+    <h2 class="h2 mt-s">De plek vertelt <span class="italic">mee.</span></h2>
+    <p class="lead mt-s maxw">Authentieke fotografie van Schellingwoude, de Schellingwouderdijk, de Oranjesluizen en de directe omgeving geeft de website een eigen identiteit. Geen generieke ziekenhuisbeelden, maar de plek waar patiënten wonen.</p>
+    <div class="grid2 mt-m" style="gap:10mm">
+      <div class="shot" style="height:62mm"><img src="assets/optimized/images/schellingwouderdijk.jpg" alt="Dijkhuizen aan de Schellingwouderdijk" /></div>
+      <div class="shot" style="height:62mm"><img src="assets/optimized/images/view-from-oranjesluizen.jpg" alt="Uitzicht vanaf de Oranjesluizen richting Schellingwoude" /></div>
+    </div>
+    <div class="grid2" style="gap:10mm">
+      <p class="tiny">De dijk — gebruikt als rustige onderbreking tussen de verhalende secties.</p>
+      <p class="tiny">Het uitzicht vanaf de Oranjesluizen — de plek waar stad en Waterland elkaar raken.</p>
+    </div>
+    <p class="small mt-m maxw">De fotografie ondersteunt de zorg, maar overheerst die niet. Daardoor voelt de website als een verlengstuk van de praktijk — niet als een algemene zorgwebsite.</p>
+  </div>
+  <div class="footer"><span>Authentieke lokale fotografie</span><span class="page-num">06 / 16</span></div>
+</section>
+
+<!-- PAGE 7 — ZORGAANBOD -->
+<section class="page" style="background:var(--sand)">
+  <div class="pad">
+    <p class="eyebrow">Een duidelijk zorgaanbod</p>
+    <div class="grid-64 mt-s">
+      <div>
+        <div class="shot" style="height:120mm"><img src="assets/optimized/screenshots/desktop/home-services.jpg" alt="Overzicht van het zorgaanbod" /></div>
+        <p class="caption">Zorgaanbod — editoriale rijen in plaats van een kaartenstapel.</p>
+      </div>
+      <div>
+        <h2 class="h2">In seconden zien wat <span class="italic">mogelijk</span> is.</h2>
+        <p class="lead mt-s">Elke zorgvorm heeft een nummer, een heldere titel, een korte omschrijving en een vervolgactie. Patiënten hoeven niet te zoeken of te gissen.</p>
+        <p>De rijen zijn bewust ruim opgezet en blijven ook op een telefoon leesbaar. Het zorgaanbod sluit aan op wat de praktijk daadwerkelijk biedt: huisartsenzorg, doktersassistente, chronische zorg, POH GGZ en reisadvies.</p>
+        <p class="small mt-m">Geen medische jargon, geen belofte van diagnosen via de website. Wél een duidelijke route naar de praktijk en betrouwbare externe bronnen.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Zorgaanbod</span><span class="page-num">07 / 16</span></div>
+</section>
+
+<!-- PAGE 8 — TEAM -->
+<section class="page">
+  <div class="pad">
+    <p class="eyebrow">Het team achter de praktijk</p>
+    <div class="grid-46 mt-s">
+      <div>
+        <h2 class="h2">Vaste gezichten, <span class="italic">dichtbij.</span></h2>
+        <p class="lead mt-s">Een kleine praktijk betekent vaste gezichten. De website toont alleen namen, rollen en aanwezigheid die door de praktijk zijn gepubliceerd.</p>
+        <p class="mt-m"><strong>Maartje Goedhart</strong><br/><span class="small">Huisarts · vrouwenzorg, echografie en reizigersvaccinatie</span></p>
+        <p><strong>Ernst van der Pasch</strong><br/><span class="small">Huisarts · sinds 1 januari 2026</span></p>
+        <p><strong>Inge Bos</strong><br/><span class="small">Praktijkondersteuner GGZ · sinds april 2026</span></p>
+        <p class="small mt-m">Eenvormige portretten en een rustige typografie geven het team een professionele én menselijke presentatie.</p>
+      </div>
+      <div>
+        <div class="shot" style="height:108mm"><img src="assets/optimized/screenshots/desktop/home-team.jpg" alt="Teamsectie van de website" /></div>
+        <p class="caption">Team — authentieke portretten, consistente behandeling.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Ons team</span><span class="page-num">08 / 16</span></div>
+</section>
+
+<!-- PAGE 9 — PRAKTISCH & SPOED -->
+<section class="page" style="background:var(--sage-light)">
+  <div class="pad">
+    <p class="eyebrow">Praktische informatie en spoed</p>
+    <h2 class="h2 mt-s">De juiste informatie, op het juiste <span class="italic">moment.</span></h2>
+    <p class="lead mt-s maxw">Openingstijden, telefonische bereikbaarheid, herhaalrecepten, uitslagen en visites staan overzichtelijk bij elkaar. In de spoedsectie zijn drie situaties duidelijk gescheiden.</p>
+    <div class="grid2 mt-m" style="gap:10mm">
+      <div>
+        <div class="shot contain" style="height:35mm"><img src="assets/optimized/screenshots/desktop/home-emergency.jpg" alt="Spoedinformatie op de homepage" /></div>
+        <p class="caption">Spoed overdag · huisartsenpost · 112 bij levensgevaar.</p>
+      </div>
+      <div>
+        <div class="shot contain" style="height:53mm"><img src="assets/optimized/screenshots/desktop/home-practical.jpg" alt="Praktische informatie op de homepage" /></div>
+        <p class="caption">Praktische informatie — direct scanbaar.</p>
+      </div>
+    </div>
+    <p class="small mt-m maxw">Alle telefoonnummers zijn aanklikbaar. De website zelf biedt geen medische hulp; hij verwijst altijd naar de telefoon. Daarmee blijft de informatie veilig, duidelijk en in overeenstemming met de werkwijze van de praktijk.</p>
+  </div>
+  <div class="footer"><span>Praktisch & spoed</span><span class="page-num">09 / 16</span></div>
+</section>
+
+<!-- PAGE 10 — CONTACT & BEREIKBAARHEID -->
+<section class="page">
+  <div class="pad">
+    <p class="eyebrow">Contact en bereikbaarheid</p>
+    <div class="grid-64 mt-s">
+      <div>
+        <div class="shot contain" style="height:81mm"><img src="assets/optimized/screenshots/desktop/home-contact.jpg" alt="Contact- en locatiesectie" /></div>
+        <p class="caption">Contact — adres, telefoon, e-mail en ligging samen.</p>
+      </div>
+      <div>
+        <h2 class="h2">Alles op één <span class="italic">plek.</span></h2>
+        <p class="lead mt-s">Adres, telefoonnummer, e-mailadres en openingstijden staan bij elkaar. De schematische kaart toont de ligging aan de dijk, met een directe link naar de werkelijke route via OpenStreetMap en Google Maps.</p>
+        <p>Parkeerinformatie, bus 37 en de route vanaf de A10 zijn kort en duidelijk beschreven. Zo kan een patiënt zonder omwegen naar de praktijk.</p>
+        <div class="mt-m"><span class="tag">Schellingwouderdijk 240</span></div>
+        <div class="mt-s"><span class="tag">020 490 42 31</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Contact & route</span><span class="page-num">10 / 16</span></div>
+</section>
+
+<!-- PAGE 11 — ELK APPARAAT -->
+<section class="page" style="background:var(--forest)">
+  <div class="pad-tight">
+    <p class="eyebrow" style="color:var(--sage)">Een goede ervaring op elk apparaat</p>
+    <h2 class="h2 mt-s" style="color:var(--ivory)">Eén identiteit, <span class="italic" style="color:var(--terra-soft)">elk scherm.</span></h2>
+    <div class="grid-58 mt-s" style="gap:10mm">
+      <div class="shot contain" style="height:90mm"><img src="assets/optimized/screenshots/desktop/home-viewport.jpg" alt="Desktopweergave van de homepage" /></div>
+      <div>
+        <div class="shot" style="height:62mm"><img src="assets/optimized/screenshots/mobile/mobile-home.jpg" alt="Mobiele homepage" /></div>
+        <div class="shot mt-s" style="height:39mm"><img src="assets/optimized/screenshots/mobile/mobile-menu.jpg" alt="Mobiel navigatiemenu" /></div>
+      </div>
+    </div>
+    <p class="small mt-m" style="color:var(--sage-light); max-width:760px">Op mobiel krijgt navigatie een eigen menu met grote aanraakdoelen, directe toegang tot bellen en spoed, en een compacte opbouw van de inhoud. Desktop en mobiel voelen als één geheel.</p>
+  </div>
+  <div class="footer dark"><span>Responsive ontwerp</span><span class="page-num">11 / 16</span></div>
+</section>
+
+<!-- PAGE 12 — GEBRUIKSGEMAK -->
+<section class="page">
+  <div class="pad">
+    <p class="eyebrow">Ontworpen voor gebruiksgemak</p>
+    <h2 class="h2 mt-s">Eenvoud is een vorm van <span class="italic">zorg.</span></h2>
+    <p class="lead mt-s maxw">De website is niet gebouwd om indruk te maken met techniek, maar om patiënten snel en rustig verder te helpen. Elke keuze is gemaakt vanuit het perspectief van iemand die iets wil regelen.</p>
+    <div class="grid2 mt-m" style="gap:9mm 14mm">
+      <div class="benefit"><div class="num">01</div><h4>Duidelijke navigatie</h4><p>U weet altijd waar u bent en waar u heen gaat.</p></div>
+      <div class="benefit"><div class="num">02</div><h4>Leesbare typografie</h4><p>Rustige, grote teksten die ook op een telefoon prettig lezen.</p></div>
+      <div class="benefit"><div class="num">03</div><h4>Logische volgorde</h4><p>Praktische informatie staat precies waar u die verwacht.</p></div>
+      <div class="benefit"><div class="num">04</div><h4>Bedienbaar met toetsenbord</h4><p>Menu en uitklapbare onderwerpen werken zonder muis.</p></div>
+      <div class="benefit"><div class="num">05</div><h4>Klikbare telefoonnummers</h4><p>Met één tik belt u de praktijk of de huisartsenpost.</p></div>
+      <div class="benefit"><div class="num">06</div><h4>Duidelijke acties</h4><p>Contact, inschrijven en route zijn altijd zichtbaar.</p></div>
+    </div>
+    <p class="small mt-m maxw">Voor oudere patiënten en mensen die minder digitaal ervaren zijn, is de website bewust eenvoudig gehouden: veel witte ruimte, grote doelen en geen onnodige keuzes.</p>
+  </div>
+  <div class="footer"><span>Gebruiksgemak</span><span class="page-num">12 / 16</span></div>
+</section>
+
+<!-- PAGE 13 — SITEMAP -->
+<section class="page" style="background:var(--sand)">
+  <div class="pad">
+    <p class="eyebrow">De website in overzicht</p>
+    <h2 class="h2 mt-s">Een heldere <span class="italic">structuur.</span></h2>
+    <div class="grid-46 mt-m" style="align-items:center">
+      <div class="sitemap-node root">Homepage</div>
+      <div class="grid2" style="gap:6mm">
+        <div class="sitemap-col">
+          <p class="sitemap-head">Oriëntatie</p>
+          <div class="sitemap-node">Over ons</div>
+          <div class="sitemap-node">Ons team</div>
+          <div class="sitemap-node">Zorgaanbod</div>
+          <div class="sitemap-node">Nieuws</div>
+        </div>
+        <div class="sitemap-col">
+          <p class="sitemap-head">Regelen</p>
+          <div class="sitemap-node">Praktische informatie</div>
+          <div class="sitemap-node">Nieuwe patiënten</div>
+          <div class="sitemap-node">Spoed</div>
+          <div class="sitemap-node">Contact & route</div>
+          <div class="sitemap-node">Privacy</div>
+        </div>
+      </div>
+    </div>
+    <hr class="rule mt-l" />
+    <p class="small maxw">Iedere pagina is bereikbaar via de hoofdnavigatie of via duidelijke vervolgacties op de homepage. Nieuwsberichten hebben eigen pagina’s, met een scherpe scheiding tussen actuele berichten en het archief.</p>
+    <div class="row mt-s"><span class="dot"></span><p class="small" style="margin:0">Actueel: reisadvies en de komst van de POH GGZ. Archief: eerdere mededelingen en praktijkgeschiedenis.</p></div>
+  </div>
+  <div class="footer"><span>Structuur van de website</span><span class="page-num">13 / 16</span></div>
+</section>
+
+<!-- PAGE 14 — TECHNISCHE KWALITEIT -->
+<section class="page">
+  <div class="pad">
+    <p class="eyebrow">Technische kwaliteit</p>
+    <h2 class="h2 mt-s">Zorgvuldig tot in de <span class="italic">details.</span></h2>
+    <div class="grid2 mt-m" style="gap:9mm 14mm">
+      <div class="benefit"><div class="num">01</div><h4>Responsief</h4><p>Getest van 360 tot 1920 pixels, zonder horizontale overflow.</p></div>
+      <div class="benefit"><div class="num">02</div><h4>Snel laden</h4><p>Statisch gegenereerde pagina’s, geoptimaliseerde beelden en lokaal gehoste lettertypen.</p></div>
+      <div class="benefit"><div class="num">03</div><h4>Vindbaarheid</h4><p>Nederlandse paginatitels, beschrijvingen, sitemap en metadata.</p></div>
+      <div class="benefit"><div class="num">04</div><h4>Toegankelijkheid</h4><p>Lighthouse 1.00 voor toegankelijkheid, best practices en SEO op de gepubliceerde pagina’s.</p></div>
+      <div class="benefit"><div class="num">05</div><h4>Onderhoudbaar</h4><p>Herbruikbare onderdelen en inhoud die losstaat van de vormgeving.</p></div>
+      <div class="benefit"><div class="num">06</div><h4>Privacy</h4><p>Geen tracking en geen formulieren die patiëntgegevens verzamelen.</p></div>
+    </div>
+    <p class="small mt-m maxw">Dit zijn gecontroleerde uitgangspunten van het concept. Ze ondersteunen de dagelijkse betrouwbaarheid van de website, zonder dat de praktijk daar zelf technische kennis voor nodig heeft.</p>
+  </div>
+  <div class="footer"><span>Kwaliteit & betrouwbaarheid</span><span class="page-num">14 / 16</span></div>
+</section>
+
+<!-- PAGE 15 — EERSTE INDRUK -->
+<section class="page">
+  <div class="shot" style="position:absolute; left:18mm; right:18mm; top:13mm; height:104mm">
+    <img src="assets/optimized/screenshots/desktop/home-viewport.jpg" alt="Eerste indruk van de nieuwe website" style="object-fit:contain; object-position:top center; background:#fff" />
+  </div>
+  <hr class="rule-terra" style="position:absolute; left:50%; top:123mm; margin:0; transform:translateX(-50%)" />
+  <div style="position:absolute; left:24mm; right:24mm; bottom:22mm; text-align:center">
+    <p class="eyebrow">Een eerste indruk van de nieuwe richting</p>
+    <div class="statement mt-s" style="font-size:43px">Een vertrouwde plek voor zorg, met een uitstraling die past bij Schellingwoude.</div>
+  </div>
+  <div class="footer"><span>Visie</span><span class="page-num">15 / 16</span></div>
+</section>
+
+<!-- PAGE 16 — AFSLUITING -->
+<section class="page">
+  <div class="pad" style="align-items:center; justify-content:center; text-align:center">
+    <div class="cover-mark" style="margin:0 auto">D</div>
+    <h1 style="font-size:60px; margin-top:28px; font-family:'Instrument Serif',Georgia,serif; color:var(--deep); letter-spacing:-.02em; line-height:1.02">DOKTERS<br/>OP DE DIJK</h1>
+    <hr class="rule-terra" style="margin:22px auto" />
+    <div class="serif italic" style="font-size:30px; color:var(--terra-deep)">Persoonlijke zorg, midden in het groen.</div>
+    <p class="mt-m">Website redesign concept<br/>Schellingwoude — Amsterdam-Noord</p>
+    <p class="tiny mt-xl" style="max-width:540px; color:var(--olive)">Dit document presenteert een onafhankelijk conceptontwerp. Het betreft geen officiële websitepublicatie.</p>
+  </div>
+  <div class="footer"><span>Conceptontwerp</span><span class="page-num">16 / 16</span></div>
+</section>
+
+</body>
+</html>
