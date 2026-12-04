@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #3e5443;
+  --color-forest-deep: #2b3a30;
+  --color-olive: #5e644b;
+  --color-sage: #b8bea8;
+  --color-sage-light: #dde1d2;
+  --color-terracotta: #9e5f45;
+  --color-terracotta-deep: #8a5038;
+  --color-terracotta-soft: #d6a78b;
+  --color-ochre: #c9a469;
+  --color-sand: #e9ddca;
+  --color-ivory: #f7f5ef;
+  --color-ink: #2e332d;
+  --color-muted: #555c52;
+
+  --font-sans: var(--font-dm-sans), "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-sand);
+  color: var(--color-forest-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ---------- Layout ---------- */
+
+.page-shell {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .page-shell {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page-shell {
+    padding-inline: 3.5rem;
+  }
+}
+
+.section-space {
+  padding-block: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-space {
+    padding-block: 7rem;
+  }
+}
+
+/* ---------- Typography ---------- */
+
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  color: var(--color-forest-deep);
+}
+
+.display-xl {
+  font-size: clamp(3.1rem, 7.2vw, 6.6rem);
+}
+
+.display-lg {
+  font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+}
+
+.display-md {
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  line-height: 1.05;
+}
+
+.italic-accent {
+  font-style: italic;
+  color: var(--color-terracotta);
+}
+
+.lead {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.75;
+  color: var(--color-muted);
+}
+
+.body-copy p + p {
+  margin-top: 1.25rem;
+}
+
+/* ---------- Small elements ---------- */
+
+.hairline {
+  height: 1px;
+  background-color: var(--color-sage);
+  border: 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--color-sage);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-forest);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: var(--color-forest);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-sage);
+  padding-bottom: 0.2rem;
+  transition: color 180ms ease, border-color 180ms ease, gap 180ms ease;
+}
+
+.arrow-link:hover {
+  color: var(--color-terracotta-deep);
+  border-color: var(--color-terracotta-deep);
+  gap: 0.9rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease,
+    border-color 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--color-terracotta);
+  color: #fff;
+  border: 1px solid var(--color-terracotta);
+}
+
+.btn-primary:hover {
+  background: var(--color-terracotta-deep);
+  border-color: var(--color-terracotta-deep);
+}
+
+.btn-dark {
+  background: var(--color-forest);
+  color: #fff;
+  border: 1px solid var(--color-forest);
+}
+
+.btn-dark:hover {
+  background: var(--color-forest-deep);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-forest);
+  border: 1px solid var(--color-sage);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-forest);
+}
+
+.btn-light {
+  background: var(--color-ivory);
+  color: var(--color-forest-deep);
+  border: 1px solid var(--color-ivory);
+}
+
+/* ---------- Images ---------- */
+
+.arch-image {
+  border-radius: 13rem 13rem 0.35rem 0.35rem;
+  overflow: hidden;
+}
+
+.soft-image {
+  border-radius: 0.35rem;
+  overflow: hidden;
+}
+
+.image-caption {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* ---------- Reveal animation ---------- */
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  animation: reveal-in 550ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Accordion ---------- */
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  padding: 1.4rem 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--color-sage);
+  color: var(--color-forest-deep);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accordion-trigger:hover {
+  color: var(--color-terracotta);
+}
+
+.accordion-panel {
+  padding-bottom: 1.6rem;
+  color: var(--color-muted);
+}
+
+.accordion-panel p + p {
+  margin-top: 0.9rem;
+}
+
+/* ---------- Utilities ---------- */
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.external-marker::after {
+  content: "↗";
+  font-size: 0.75em;
+  margin-left: 0.2rem;
+  vertical-align: super;
+}
